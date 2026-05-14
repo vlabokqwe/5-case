@@ -27,3 +27,4 @@ e:\ucheba\5-case\5-case\obj\Debug\net472\5-case.GeneratedMSBuildEditorConfig.edi
 e:\ucheba\5-case\5-case\obj\Debug\net472\5-case.csproj.CoreCompileInputs.cache
 e:\ucheba\5-case\5-case\obj\Debug\net472\5-case.exe
 e:\ucheba\5-case\5-case\obj\Debug\net472\5-case.pdb
+E:\ucheba\5-case\5-case\obj\Debug\net472\5-case.sourcelink.json

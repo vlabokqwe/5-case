@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Linq;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -18,15 +17,23 @@ namespace _5_case
 
         private void lichkab_okno_Loaded(object sender, RoutedEventArgs e)
         {
-            var id = tekushiyPolzovатель.id_вошедшего;
+            int? id = App.id_вошедшего;
             if (id == null)
             {
                 MessageBox.Show("сначала войди");
                 Close();
                 return;
             }
-            var d = magazinDannih_простой.загрузить_все();
-            var u = d.users.FirstOrDefault(x => x.id == id.Value);
+            ves_dannie_json d = magazinDannih_простой.загрузить_все();
+            user_zapis u = null;
+            for (int i = 0; i < d.users.Count; i++)
+            {
+                if (d.users[i].id == id.Value)
+                {
+                    u = d.users[i];
+                    break;
+                }
+            }
             if (u == null)
             {
                 Close();
@@ -44,7 +51,7 @@ namespace _5_case
                 img_foto.Source = null;
                 return;
             }
-            var bmp = new BitmapImage();
+            BitmapImage bmp = new BitmapImage();
             bmp.BeginInit();
             bmp.UriSource = new Uri(putь, UriKind.Absolute);
             bmp.CacheOption = BitmapCacheOption.OnLoad;
@@ -54,35 +61,48 @@ namespace _5_case
 
         private void btn_foto_Click(object sender, RoutedEventArgs e)
         {
-            var dlg = new Microsoft.Win32.OpenFileDialog
-            {
-                Filter = "картинки|*.jpg;*.jpeg;*.png;*.bmp|все|*.*"
-            };
-            if (dlg.ShowDialog() != true) return;
+            Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog();
+            dlg.Filter = "картинки|*.jpg;*.jpeg;*.png;*.bmp|все|*.*";
+            if (dlg.ShowDialog() != true)
+                return;
             выбранный_временный_путь = dlg.FileName;
             показать_фото(выбранный_временный_путь);
         }
 
         private void btn_save_Click(object sender, RoutedEventArgs e)
         {
-            var id = tekushiyPolzovатель.id_вошедшего;
-            if (id == null) return;
-            var d = magazinDannih_простой.загрузить_все();
-            var u = d.users.FirstOrDefault(x => x.id == id.Value);
-            if (u == null) return;
-            u.fio_полное = (txt_fio_edit.Text ?? "").Trim();
-            var newEmail = (txt_email_edit.Text ?? "").Trim();
-            if (d.users.Any(x => x.еmail_polz == newEmail && x.id != u.id))
-            {
-                MessageBox.Show("такой email уже занят");
+            int? id = App.id_вошедшего;
+            if (id == null)
                 return;
+            ves_dannie_json d = magazinDannih_простой.загрузить_все();
+            user_zapis u = null;
+            for (int i = 0; i < d.users.Count; i++)
+            {
+                if (d.users[i].id == id.Value)
+                {
+                    u = d.users[i];
+                    break;
+                }
+            }
+            if (u == null)
+                return;
+            u.fio_полное = (txt_fio_edit.Text ?? "").Trim();
+            string newEmail = (txt_email_edit.Text ?? "").Trim();
+            for (int i = 0; i < d.users.Count; i++)
+            {
+                user_zapis x = d.users[i];
+                if (x.еmail_polz == newEmail && x.id != u.id)
+                {
+                    MessageBox.Show("такой email уже занят");
+                    return;
+                }
             }
             u.еmail_polz = newEmail;
             if (!string.IsNullOrEmpty(выбранный_временный_путь) && File.Exists(выбранный_временный_путь))
             {
-                var ext = Path.GetExtension(выбранный_временный_путь);
-                var newName = "user_" + u.id + ext;
-                var dest = Path.Combine(magazinDannih_простой.папка_фото(), newName);
+                string ext = Path.GetExtension(выбранный_временный_путь);
+                string newName = "user_" + u.id + ext;
+                string dest = Path.Combine(magazinDannih_простой.папка_фото(), newName);
                 File.Copy(выбранный_временный_путь, dest, true);
                 u.putь_к_фото = dest;
             }

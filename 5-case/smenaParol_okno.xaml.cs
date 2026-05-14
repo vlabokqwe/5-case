@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Windows;
 
 namespace _5_case
@@ -12,18 +11,27 @@ namespace _5_case
 
         private void btn_save_Click(object sender, RoutedEventArgs e)
         {
-            var id = tekushiyPolzovатель.id_вошедшего;
+            int? id = App.id_вошедшего;
             if (id == null)
             {
                 MessageBox.Show("войди в систему");
                 return;
             }
-            var d = magazinDannih_простой.загрузить_все();
-            var u = d.users.FirstOrDefault(x => x.id == id.Value);
-            if (u == null) return;
-            var old = p_old.Password ?? "";
-            var n1 = p_new1.Password ?? "";
-            var n2 = p_new2.Password ?? "";
+            ves_dannie_json d = magazinDannih_простой.загрузить_все();
+            user_zapis u = null;
+            for (int i = 0; i < d.users.Count; i++)
+            {
+                if (d.users[i].id == id.Value)
+                {
+                    u = d.users[i];
+                    break;
+                }
+            }
+            if (u == null)
+                return;
+            string old = p_old.Password ?? "";
+            string n1 = p_new1.Password ?? "";
+            string n2 = p_new2.Password ?? "";
             if (!parol_хешер.проверка(old, u.parol_sol, u.parol_hash))
             {
                 MessageBox.Show("старый пароль не тот");

@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Windows;
+﻿using System.Windows;
 
 namespace _5_case
 {
@@ -18,14 +17,25 @@ namespace _5_case
 
         private void obnovit_status()
         {
-            if (tekushiyPolzovатель.id_вошедшего == null)
+            if (App.id_вошедшего == null)
             {
                 lbl_status.Text = "не авторизован";
                 return;
             }
-            var d = magazinDannih_простой.загрузить_все();
-            var u = d.users.FirstOrDefault(x => x.id == tekushiyPolzovатель.id_вошедшего.Value);
-            lbl_status.Text = u != null ? ("вошел: " + u.fio_полное + " / " + u.еmail_polz) : "вошел id";
+            ves_dannie_json d = magazinDannih_простой.загрузить_все();
+            user_zapis u = null;
+            for (int i = 0; i < d.users.Count; i++)
+            {
+                if (d.users[i].id == App.id_вошедшего.Value)
+                {
+                    u = d.users[i];
+                    break;
+                }
+            }
+            if (u != null)
+                lbl_status.Text = "вошел: " + u.fio_полное + " / " + u.еmail_polz;
+            else
+                lbl_status.Text = "вошел id";
         }
 
         private void btn_reg_Click(object sender, RoutedEventArgs e)
@@ -49,7 +59,7 @@ namespace _5_case
 
         private void btn_kabinet_Click(object sender, RoutedEventArgs e)
         {
-            if (tekushiyPolzovатель.id_вошедшего == null)
+            if (App.id_вошедшего == null)
             {
                 MessageBox.Show("сначала войди");
                 return;
@@ -61,7 +71,7 @@ namespace _5_case
 
         private void btn_smenaParol_Click(object sender, RoutedEventArgs e)
         {
-            if (tekushiyPolzovатель.id_вошедшего == null)
+            if (App.id_вошедшего == null)
             {
                 MessageBox.Show("сначала войди");
                 return;
@@ -72,7 +82,7 @@ namespace _5_case
 
         private void btn_korzina_Click(object sender, RoutedEventArgs e)
         {
-            if (tekushiyPolzovатель.id_вошедшего == null)
+            if (App.id_вошедшего == null)
             {
                 MessageBox.Show("сначала войди");
                 return;
@@ -83,7 +93,7 @@ namespace _5_case
 
         private void btn_viyti_Click(object sender, RoutedEventArgs e)
         {
-            tekushiyPolzovатель.id_вошедшего = null;
+            App.id_вошедшего = null;
             obnovit_status();
         }
     }

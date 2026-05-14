@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Windows;
 
 namespace _5_case
@@ -14,19 +13,34 @@ namespace _5_case
 
         private void korzina_okno_Loaded(object sender, RoutedEventArgs e)
         {
-            var idPolz = tekushiyPolzovатель.id_вошедшего;
+            int? idPolz = App.id_вошедшего;
             if (idPolz == null)
             {
                 MessageBox.Show("войди");
                 Close();
                 return;
             }
-            var d = magazinDannih_простой.загрузить_все();
-            var lines = new List<string>();
-            foreach (var k in d.korzina.Where(x => x.polzovatel_id == idPolz.Value))
+            ves_dannie_json d = magazinDannih_простой.загрузить_все();
+            List<string> lines = new List<string>();
+            for (int i = 0; i < d.korzina.Count; i++)
             {
-                var t = d.tovars.FirstOrDefault(x => x.id == k.tovar_id);
-                var name = t != null ? t.nazvanie_услуги : ("id" + k.tovar_id);
+                korzina_zapis k = d.korzina[i];
+                if (k.polzovatel_id != idPolz.Value)
+                    continue;
+                tovar_zapis t = null;
+                for (int j = 0; j < d.tovars.Count; j++)
+                {
+                    if (d.tovars[j].id == k.tovar_id)
+                    {
+                        t = d.tovars[j];
+                        break;
+                    }
+                }
+                string name;
+                if (t != null)
+                    name = t.nazvanie_услуги;
+                else
+                    name = "id" + k.tovar_id;
                 lines.Add(name + "  x" + k.kolichestvo);
             }
             list_korzina.ItemsSource = lines;

@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Windows;
 
 namespace _5_case
@@ -16,8 +15,16 @@ namespace _5_case
 
         private void tovarCard_okno_Loaded(object sender, RoutedEventArgs e)
         {
-            var d = magazinDannih_простой.загрузить_все();
-            var t = d.tovars.FirstOrDefault(x => x.id == id_tovara_vnutri);
+            ves_dannie_json d = magazinDannih_простой.загрузить_все();
+            tovar_zapis t = null;
+            for (int i = 0; i < d.tovars.Count; i++)
+            {
+                if (d.tovars[i].id == id_tovara_vnutri)
+                {
+                    t = d.tovars[i];
+                    break;
+                }
+            }
             if (t == null)
             {
                 MessageBox.Show("нет такого");
@@ -31,22 +38,30 @@ namespace _5_case
 
         private void btn_v_korzinu_Click(object sender, RoutedEventArgs e)
         {
-            var idPolz = tekushiyPolzovатель.id_вошедшего;
+            int? idPolz = App.id_вошедшего;
             if (idPolz == null)
             {
                 MessageBox.Show("нужно войти чтоб корзина работала");
                 return;
             }
-            var d = magazinDannih_простой.загрузить_все();
-            var row = d.korzina.FirstOrDefault(k => k.polzovatel_id == idPolz.Value && k.tovar_id == id_tovara_vnutri);
+            ves_dannie_json d = magazinDannih_простой.загрузить_все();
+            korzina_zapis row = null;
+            for (int i = 0; i < d.korzina.Count; i++)
+            {
+                korzina_zapis k = d.korzina[i];
+                if (k.polzovatel_id == idPolz.Value && k.tovar_id == id_tovara_vnutri)
+                {
+                    row = k;
+                    break;
+                }
+            }
             if (row == null)
             {
-                d.korzina.Add(new korzina_zapis
-                {
-                    polzovatel_id = idPolz.Value,
-                    tovar_id = id_tovara_vnutri,
-                    kolichestvo = 1
-                });
+                korzina_zapis nov = new korzina_zapis();
+                nov.polzovatel_id = idPolz.Value;
+                nov.tovar_id = id_tovara_vnutri;
+                nov.kolichestvo = 1;
+                d.korzina.Add(nov);
             }
             else
                 row.kolichestvo++;

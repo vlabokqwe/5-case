@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Windows;
 
 namespace _5_case
@@ -12,10 +11,18 @@ namespace _5_case
 
         private void btn_voyti_Click(object sender, RoutedEventArgs e)
         {
-            var em = (txt_email_vhod.Text ?? "").Trim();
-            var parol = txt_parol_vhod.Password ?? "";
-            var d = magazinDannih_простой.загрузить_все();
-            var u = d.users.FirstOrDefault(x => x.еmail_polz == em);
+            string em = (txt_email_vhod.Text ?? "").Trim();
+            string parol = txt_parol_vhod.Password ?? "";
+            ves_dannie_json d = magazinDannih_простой.загрузить_все();
+            user_zapis u = null;
+            for (int i = 0; i < d.users.Count; i++)
+            {
+                if (d.users[i].еmail_polz == em)
+                {
+                    u = d.users[i];
+                    break;
+                }
+            }
             if (u == null)
             {
                 MessageBox.Show("нет такого email");
@@ -26,7 +33,7 @@ namespace _5_case
                 MessageBox.Show("пароль неверный");
                 return;
             }
-            tekushiyPolzovатель.id_вошедшего = u.id;
+            App.id_вошедшего = u.id;
             DialogResult = true;
             Close();
         }

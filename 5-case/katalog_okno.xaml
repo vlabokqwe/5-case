@@ -1,0 +1,12 @@
+<Window x:Class="_5_case.katalog_okno"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="каталог услуг" Height="400" Width="500">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Content="открыть карточку" Click="btn_open_card_Click" Margin="0,0,8,0"/>
+            <Button Content="закрыть" Click="btn_close_Click"/>
+        </StackPanel>
+        <ListBox x:Name="list_tovary" DisplayMemberPath="nazvanie_услуги"/>
+    </DockPanel>
+</Window>

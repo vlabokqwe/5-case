@@ -1,0 +1,17 @@
+<Window x:Class="_5_case.smenaParol_okno"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="смена пароля" Height="260" Width="380">
+    <StackPanel Margin="10">
+        <TextBlock Text="старый пароль"/>
+        <PasswordBox x:Name="p_old" Margin="0,2,0,8" Height="24"/>
+        <TextBlock Text="новый пароль"/>
+        <PasswordBox x:Name="p_new1" Margin="0,2,0,8" Height="24"/>
+        <TextBlock Text="новый еще раз"/>
+        <PasswordBox x:Name="p_new2" Margin="0,2,0,16" Height="24"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="сохранить" Width="100" Margin="0,0,8,0" Click="btn_save_Click"/>
+            <Button Content="закрыть" Width="80" Click="btn_close_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

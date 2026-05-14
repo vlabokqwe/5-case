@@ -1,0 +1,15 @@
+﻿<Window x:Class="_5_case.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MainWindow" Height="400" Width="520">
+    <StackPanel Margin="12">
+        <TextBlock x:Name="lbl_status" Text="не авторизован" Margin="0,0,0,12"/>
+        <Button Content="регистраця" Click="btn_reg_Click" HorizontalAlignment="Left" Width="160" Margin="0,0,0,6"/>
+        <Button Content="вход" Click="btn_vhod_Click" HorizontalAlignment="Left" Width="160" Margin="0,0,0,6"/>
+        <Button Content="каталог" Click="btn_katalog_Click" HorizontalAlignment="Left" Width="160" Margin="0,0,0,6"/>
+        <Button Content="личный кабинет" Click="btn_kabinet_Click" HorizontalAlignment="Left" Width="160" Margin="0,0,0,6"/>
+        <Button Content="смена пароля" Click="btn_smenaParol_Click" HorizontalAlignment="Left" Width="160" Margin="0,0,0,6"/>
+        <Button Content="корзина" Click="btn_korzina_Click" HorizontalAlignment="Left" Width="160" Margin="0,0,0,6"/>
+        <Button Content="выйти" Click="btn_viyti_Click" HorizontalAlignment="Left" Width="160" Margin="0,16,0,0"/>
+    </StackPanel>
+</Window>

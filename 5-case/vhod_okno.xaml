@@ -1,0 +1,15 @@
+<Window x:Class="_5_case.vhod_okno"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="вход" Height="220" Width="360">
+    <StackPanel Margin="10">
+        <TextBlock Text="email"/>
+        <TextBox x:Name="txt_email_vhod" Margin="0,2,0,8"/>
+        <TextBlock Text="пароль"/>
+        <PasswordBox x:Name="txt_parol_vhod" Height="24" Margin="0,2,0,16"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="войти" Width="90" Margin="0,0,8,0" Click="btn_voyti_Click"/>
+            <Button Content="отмена" Width="80" Click="btn_cancel_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

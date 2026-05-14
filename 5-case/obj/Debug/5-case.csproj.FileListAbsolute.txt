@@ -1,0 +1,4 @@
+e:\ucheba\5-case\5-case\obj\Debug\5-case.csproj.AssemblyReference.cache
+e:\ucheba\5-case\5-case\obj\Debug\_5_case.Properties.Resources.resources
+e:\ucheba\5-case\5-case\obj\Debug\5-case.csproj.GenerateResource.cache
+e:\ucheba\5-case\5-case\obj\Debug\5-case.csproj.CoreCompileInputs.cache
